@@ -171,7 +171,7 @@ export function Dashboard() {
           </p>
           <div className="flex gap-3 flex-wrap">
             <a
-              href="https://id-preview--90cecece-1320-4234-90a3-82596f810c38.lovable.app/"
+              href="https://pumera-by-puma-sc0.caffeine.xyz/#caffeineAdminToken=fbc37bb7834bf707043757a71d88b45dc28003c80024bd3b2a12403e633e47b2"
               target="_blank"
               rel="noopener noreferrer"
               data-ocid="hero.primary_button"
