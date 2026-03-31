@@ -1,0 +1,183 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 1rem;
+    --background: 0.1 0.022 252;
+    --foreground: 0.95 0.015 230;
+    --card: 0.14 0.025 245;
+    --card-foreground: 0.95 0.015 230;
+    --popover: 0.14 0.025 245;
+    --popover-foreground: 0.95 0.015 230;
+    --primary: 0.55 0.22 10;
+    --primary-foreground: 0.95 0.015 230;
+    --secondary: 0.18 0.028 245;
+    --secondary-foreground: 0.95 0.015 230;
+    --muted: 0.18 0.028 245;
+    --muted-foreground: 0.68 0.025 230;
+    --accent: 0.92 0.22 145;
+    --accent-foreground: 0.08 0.022 252;
+    --destructive: 0.65 0.28 25;
+    --destructive-foreground: 0.95 0.015 230;
+    --border: 0.95 0.015 230 / 8%;
+    --input: 0.95 0.015 230 / 12%;
+    --ring: 0.55 0.22 10;
+    --chart-1: 0.55 0.22 10;
+    --chart-2: 0.92 0.22 145;
+    --chart-3: 0.65 0.28 300;
+    --chart-4: 0.5 0.28 270;
+    --chart-5: 0.75 0.18 60;
+    --sidebar: 0.12 0.022 248;
+    --sidebar-foreground: 0.95 0.015 230;
+    --sidebar-primary: 0.55 0.22 10;
+    --sidebar-primary-foreground: 0.95 0.015 230;
+    --sidebar-accent: 0.18 0.028 245;
+    --sidebar-accent-foreground: 0.95 0.015 230;
+    --sidebar-border: 0.95 0.015 230 / 8%;
+    --sidebar-ring: 0.55 0.22 10;
+
+    --burgundy: oklch(0.55 0.22 10);
+    --burgundy-bright: oklch(0.65 0.2 12);
+    --burgundy-deep: oklch(0.38 0.18 10);
+    --neon-green: oklch(0.92 0.22 145);
+    --magenta: oklch(0.65 0.28 300);
+    --violet: oklch(0.5 0.28 270);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Barlow", sans-serif;
+    background: linear-gradient(
+      135deg,
+      oklch(0.08 0.022 252),
+      oklch(0.12 0.025 248)
+    );
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glow-burgundy {
+    box-shadow: 0 0 20px oklch(0.55 0.22 10 / 40%), 0 0 40px
+      oklch(0.55 0.22 10 / 20%);
+  }
+  .glow-green {
+    box-shadow: 0 0 20px oklch(0.92 0.22 145 / 40%), 0 0 40px
+      oklch(0.92 0.22 145 / 20%);
+  }
+  .glow-magenta {
+    box-shadow: 0 0 20px oklch(0.65 0.28 300 / 40%), 0 0 40px
+      oklch(0.65 0.28 300 / 20%);
+  }
+  .text-glow-burgundy {
+    text-shadow: 0 0 20px oklch(0.65 0.2 12 / 80%), 0 0 40px
+      oklch(0.55 0.22 10 / 40%);
+  }
+  .text-glow-green {
+    text-shadow: 0 0 20px oklch(0.92 0.22 145 / 80%), 0 0 40px
+      oklch(0.92 0.22 145 / 40%);
+  }
+  .font-display {
+    font-family: "Barlow Condensed", sans-serif;
+  }
+  .font-mono-data {
+    font-family: "Share Tech Mono", monospace;
+  }
+  .card-futuristic {
+    background: oklch(0.14 0.025 245);
+    border: 1px solid oklch(0.95 0.015 230 / 8%);
+    border-radius: 1rem;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 20px oklch(0.55 0.22 10 / 60%));
+  }
+  50% {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 40px oklch(0.65 0.2 12 / 100%));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes line-grow {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes ring-fill {
+  from {
+    stroke-dashoffset: 440;
+  }
+  to {
+    stroke-dashoffset: var(--dash-offset);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
+}
+
+.animate-splash-out {
+  animation: splash-fade-out 0.6s ease-out forwards;
+}
+
+.animate-line-grow {
+  animation: line-grow 1s ease-out 0.5s both;
+}
+
+.animate-ring-fill {
+  animation: ring-fill 1.5s ease-out forwards;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.12 0.022 248);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.55 0.22 10 / 40%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.55 0.22 10 / 70%);
+}
